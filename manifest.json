@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Nutraceutical Description & Certification Finder",
+  "version": "1.0.0",
+  "description": "Takes a CSV of nutraceutical companies (name, website, location) and finds, for each one, a short factual description of what it does and the certifications it states it holds (ISO 22000, FSSC 22000, GMP, FSSAI, Halal, Kosher, Organic and the like), by asking Google's AI answer one carefully-structured question per batch of companies. Pauses and waits for you to solve any CAPTCHA by hand, then continues automatically - it never solves one itself.",
+  "permissions": ["storage", "unlimitedStorage", "tabs", "scripting", "downloads", "alarms"],
+  "host_permissions": ["https://www.google.com/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self';"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Nutraceutical Description & Certification Finder"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://google.com/search*",
+        "https://*.google.com/search*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
